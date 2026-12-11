@@ -55,4 +55,4 @@ write.csv(df.export, file.path(out_path, f_out), quote=T, row.names=F)
 
 #### Publish?
 library(jerald)
-publish_dataset(200051001, "edi.staging", out_path, dry_run=FALSE, s3_upload=TRUE)
+publish_dataset(200051001, "edi.staging", out_path, dry_run=TRUE, s3_upload=TRUE)

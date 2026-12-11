@@ -1,19 +1,25 @@
 # juntar-contrib
 
-This is a collection of code and documentation for preparation and quality assurance of datasets contributed to the Jornada LTER data catalog. Scripts here assemble data files from various sources, check data quality with various diagnostics, and produce standardized datasets for publication. Contact the Jornada data managers with questions (jornada.data@nmsu.edu)
+This is a collection of code and documentation for the preparation, quality control, and publication of datasets contributed to the Jornada data catalog. Scripts here assemble data files from various sources, improve the quality and consistency of data, and generate analysis- and publication-ready datasets. These scripts and associated documentation are for "contributed" Jornada datasets, which are from shorter-term (sometimes discontinued) research projects not directly managed by Jornada investigators and the field crew. Contact the Jornada data managers with questions (jornada.data@nmsu.edu).
 
 ## Directory Tree
 
 ```
-|-- analysis                 - Analysis notebooks and scripts
-|-- build_dataset            - Build scripts for data files
-|   |-- jrn467001_quadmeas.R -   Build dataset 210467001
-|   `-- (...)                -   Many more scripts...
-|-- config.R                 - Some configurations
-|-- py                       - Common Python files
-|-- R                        - Common R files
-`-- README.md                - This file
+|-- analysis                         - Analysis notebooks and scripts
+|-- build_dataset                    - Build scripts for data files
+|   |-- build_210467001_quadmeas.R   -   Build dataset 210467001
+|   `-- (...)                        -   Many more scripts...
+|-- config.R                         - Configure paths/environment
+|-- py                               - Common Python files
+|-- R                                - Common R files
+`-- README.md                        - This file
 ```
+
+## Setting up your environment
+
+The scripts in this repository rely on several related R packages, including [`juntar`](https://github.com/jornada-im/juntar) for data preparation and quality control, and [`jerald`](https://github.com/jornada-im/jerald) for metadata management and publication. Install them according to the instructions on the repository pages. They will also bring along some other "tidyverse" requirements like `dplyr` and `readr` that are used here.
+
+Successfully running scripts in this repository requires setting up your R environment with access to the necessary file paths and system credentials. This is handled by placing a `.Renviron` file with the necessary information in your project directory (which can be this repository directory). When R starts in the project directory it reads the `.Renviron` file and sets the environmental variables needed by the scripts. The `config.R` script, which is sourced at the start of most scripts, reads these variables and create paths and other configurations used in the code.  A template `.Renviron` file is in the `juntar` repository under `inst/`, which, if `juntar` is installed, will be accessible from R with `system.file(".Renviron.template", package="juntar")`. If you are on the Jornada IM team you can also ask Greg for a mostly-filled-out `.Renviron`.
 
 ## Preparing and publishing a dataset
 
@@ -33,3 +39,5 @@ This is a collection of code and documentation for preparation and quality assur
     ```
     Note that `dry_run` is set to `FALSE` now.
 5. When you are satisfied with the dataset as it is in the staging environment you can change the EDI environment to "production" and publish there.
+
+**NOTE! When publishing to EDI, you must have an API key from the correct EDI environment (staging or production) in your `.Renviron` file. This may mean commenting/uncommenting the correct key in `.Renviron` and restarting R when necessary.**
